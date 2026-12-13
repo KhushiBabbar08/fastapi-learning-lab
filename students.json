@@ -1,0 +1,32 @@
+{
+    "S001": {
+        "name": "Alice Johnson",
+        "age": 20,
+        "major": "Computer Science",
+        "gpa": 3.8
+    },
+    "S002": {
+        "name": "Bob Smith",
+        "age": 22,
+        "major": "Mathematics",
+        "gpa": 3.9
+    },
+    "S003": {
+        "name": "Charlie Brown",
+        "age": 21,
+        "major": "Physics",
+        "gpa": 3.7
+    },
+    "S004": {
+        "name": "Diana Prince",
+        "age": 23,
+        "major": "History",
+        "gpa": 3.6
+    },
+    "S005": {
+        "name": "Ethan Hunt",
+        "age": 24,
+        "major": "Chemistry",
+        "gpa": 3.5
+    }
+}

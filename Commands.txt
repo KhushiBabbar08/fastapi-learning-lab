@@ -1,0 +1,19 @@
+To install virtual enviornment 
+
+--py -n venv venv
+
+Activate the virtual enviornment
+
+--Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+--.\venv\Scripts\Activate.ps1
+
+Install FastAPI, pydantic, uvicorn
+
+--pip3 install fastapi pydantic
+
+To show the libraries pip3 show FastAPI
+
+To run the server (uvicorn)
+
+--uvicorn main:app --reload
+
