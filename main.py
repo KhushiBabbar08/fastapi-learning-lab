@@ -1,6 +1,6 @@
 import json
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Path, Query
 
 app = FastAPI() #object of FastAPI class is created
 #uvicorn is a server on which fast apis works
@@ -38,8 +38,12 @@ def read_students():
 #Raise Exception In FastAPI, we can raise exceptions using the HTTPException class from the fastapi module. 
 # This allows us to return an error response with a specific status code and message when certain conditions are not met.
 
+#student_id is a path parameter that is passed in the URL. It is used to identify the student whose data we want to retrieve.
+
 @app.get("/students/{student_id}")
-def get_student_by_id(student_id: str):
+def get_student_by_id(student_id: str = Path(..., description="The ID of the student to retrieve",example="S0014")): 
+    # Three dots ... Means that the parameter is required and must be provided in the request. 
+    #If the parameter is not provided, FastAPI will return a 422 Unprocessable Entity error.
     data = get_data()
     if student_id not in data:
                     raise HTTPException(
@@ -48,5 +52,27 @@ def get_student_by_id(student_id: str):
                     )
     return data[student_id]
             
+    #QueryParameter is a parameter that is passed in the URL after the question mark (?). 
+    # It is used to filter or sort the data that is returned by the endpoint.
     
-            
+    #Get all those students where major is History
+
+
+@app.get("/major")    
+def get_students_by_major(course:str = Query(None,
+                                             description="Show students in this course",
+                                             example="History")): #-> Query parameter is defined by adding a parameter to the function definition with a default value.
+    data = get_data()
+
+    if course is None:
+          return data #If the course parameter is not provided, the function returns all the student data.
+    
+    filtered = {}
+    for student_id, info in data.items(): #data.values() returns a view object that displays a list of all the values in the dictionary.
+          if(info['major'].lower()==course.lower()):
+                filtered[student_id] = info
+    
+    return filtered 
+
+
+               
